@@ -23,10 +23,24 @@ st.title("¿Dónde pongo la próxima preparatoria?")
 
 localidades, preparatorias = cargar_datos()
 
-lejanas = localidades[localidades["km_prepa"] > DISTANCIA_MAXIMA_KM]
+radio_km = st.slider(
+    "Una prepa queda lejos a partir de (km)",
+    min_value=1,
+    max_value=20,
+    value=DISTANCIA_MAXIMA_KM,
+    key="radio_km",
+)
+
+lejanas = localidades[localidades["km_prepa"] > radio_km]
+jovenes_lejos = int(lejanas["jovenes_15a17"].sum())
+
+st.metric(
+    f"Jóvenes de 15 a 17 años a más de {radio_km} km de una prepa",
+    f"{jovenes_lejos:,}",
+)
 
 st.markdown(
-    f":red[**●**] {len(lejanas):,} localidades a más de {DISTANCIA_MAXIMA_KM} km "
+    f":red[**●**] {len(lejanas):,} localidades a más de {radio_km} km "
     f"de una preparatoria  \n"
     f":blue[**●**] {len(preparatorias):,} preparatorias"
 )
@@ -45,7 +59,7 @@ st.map(
     color="color",
     size="tamano",
     alt=(
-        f"Mapa de Yucatán: localidades a más de {DISTANCIA_MAXIMA_KM} km "
+        f"Mapa de Yucatán: localidades a más de {radio_km} km "
         "de una preparatoria en rojo y preparatorias en azul"
     ),
 )
